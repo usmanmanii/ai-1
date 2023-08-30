@@ -1025,7 +1025,7 @@
     "@types/vscode-webview": "^1.57.1",
     "@vscode/test-electron": "^2.3.2",
     "@vscode/test-web": "^0.0.44",
-    "@vscode/vsce": "^2.19.0",
+    "@vscode/vsce": "^2.21.0",
     "cody-icons-font": "workspace:^",
     "concurrently": "^8.2.0",
     "dedent": "^0.7.0",
