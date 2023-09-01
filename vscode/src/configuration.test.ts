@@ -40,6 +40,7 @@ describe('getConfiguration', () => {
             autocompleteAdvancedEmbeddings: true,
             autocompleteExperimentalCompleteSuggestWidgetSelection: false,
             autocompleteExperimentalSyntacticPostProcessing: false,
+            autocompleteExperimentalOllamaOptions: { url: 'http://localhost:11434', model: 'codellama:7b-code' },
         })
     })
 
@@ -110,6 +111,8 @@ describe('getConfiguration', () => {
                         return false
                     case 'cody.advanced.agent.running':
                         return false
+                    case 'cody.autocomplete.experimental.ollamaOptions':
+                        return {}
                     default:
                         throw new Error(`unexpected key: ${key}`)
                 }
@@ -148,6 +151,7 @@ describe('getConfiguration', () => {
             autocompleteAdvancedEmbeddings: false,
             autocompleteExperimentalCompleteSuggestWidgetSelection: false,
             autocompleteExperimentalSyntacticPostProcessing: false,
+            autocompleteExperimentalOllamaOptions: {},
         })
     })
 })

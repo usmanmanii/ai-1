@@ -1,3 +1,5 @@
+import { OllamaOptions } from './modelProviders/ollama'
+
 export type ConfigurationUseContext = 'embeddings' | 'keyword' | 'none' | 'blended' | 'unified'
 
 // Should we share VS Code specific config via cody-shared?
@@ -26,6 +28,7 @@ export interface Configuration {
         | 'unstable-fireworks'
         | 'unstable-azure-openai'
         | 'unstable-openai'
+        | 'ollama-experimental'
         | null
     autocompleteAdvancedServerEndpoint: string | null
     autocompleteAdvancedModel: string | null
@@ -35,6 +38,7 @@ export interface Configuration {
     autocompleteExperimentalSyntacticPostProcessing?: boolean
     pluginsEnabled?: boolean
     pluginsDebugEnabled?: boolean
+    autocompleteExperimentalOllamaOptions?: OllamaOptions
     isRunningInsideAgent?: boolean
     pluginsConfig?: {
         confluence?: {
