@@ -4,7 +4,7 @@ import { OllamaGenerateParameters, OllamaOptions } from '@sourcegraph/cody-share
 import { isAbortError } from '@sourcegraph/cody-shared/src/sourcegraph-api/errors'
 
 import { BrowserOrNodeResponse, fetch } from '../../fetch'
-import { logger } from '../../log'
+import { logDebug, logger } from '../../log'
 import { Completion, ContextSnippet } from '../types'
 
 import { Provider, ProviderConfig, ProviderOptions } from './provider'
@@ -54,6 +54,12 @@ interface OllamaGenerateResponse {
     response?: string
     done: boolean
     context?: number[]
+    total_duration?: number
+    load_duration?: number
+    prompt_eval_count?: number
+    prompt_eval_duration?: number
+    eval_count?: number
+    eval_duration?: number
 }
 
 interface OllamaGenerateErrorResponse {
@@ -98,8 +104,7 @@ function llamaCodePromptString(prompt: LlamaCodePrompt): string {
                         .join('\n')}`
             )
             .join('\n\n') +
-        `// Path: ${prompt.fileName}\n` +
-        `${INFILL_TOKENS.PRE}${prompt.prefix}${INFILL_TOKENS.SUF}${prompt.suffix}${INFILL_TOKENS.MID}`
+        `${INFILL_TOKENS.PRE}// Path: ${prompt.fileName}\n${prompt.prefix}${INFILL_TOKENS.SUF}${prompt.suffix}${INFILL_TOKENS.MID}`
     )
 }
 
@@ -179,6 +184,9 @@ class OllamaProvider extends Provider {
             const processLine = (line: OllamaGenerateResponse): void => {
                 if (line.response) {
                     responseText += line.response
+                }
+                if (line.done && line.total_duration) {
+                    logDebug('ollama', 'generation done', `total_duration=${line.total_duration / 1000000}ms`)
                 }
             }
             if (isNodeResponse(response)) {
