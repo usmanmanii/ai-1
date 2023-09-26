@@ -12,8 +12,8 @@
   "main": "src/index.ts",
   "sideEffects": false,
   "scripts": {
-    "dev": "vite --mode development",
-    "build": "tsc --build && vite build --mode production",
+    "dev": "node init && vite --mode development",
+    "build": "node init && tsc --build && vite build --mode production",
     "lint": "pnpm run lint:js",
     "lint:js": "eslint --cache '**/*.[tj]s?(x)'",
     "test": "vitest"
