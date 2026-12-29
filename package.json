@@ -16,7 +16,9 @@
     "fs": false
   },
   "scripts": {
-    "build": "tsc --build",
+    "guard": "node scripts/git-guard.mjs",
+    "guard:install": "node scripts/git-guard.mjs install",
+    "build": "node init && tsc --build",
     "watch": "tsc --build --watch",
     "lint": "pnpm run lint:js && pnpm run lint:css",
     "lint:js": "NODE_OPTIONS=--max-old-space-size=4096 eslint --quiet --cache '**/*.[tj]s?(x)'",
